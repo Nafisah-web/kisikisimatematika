@@ -4,7 +4,7 @@ import {MotionConfig} from 'framer-motion';
 import {MagnifyingGlass,SquaresFour,ListBullets,BookOpen,Lightbulb} from '@phosphor-icons/react';
 import {topik,chapters} from './data/kisi';
 import {materi} from './data/materi';
-import {Hero,ProgressRing,ChapterTabs,KisiCard,KisiTable,DetailSheet,MaterialContent,Tips,BottomNav,Footer,PrintView,Icon,chapterIcons} from './components';
+import {Hero,ProgressRing,ChapterTabs,KisiCard,KisiTable,DetailSheet,MaterialContent,Tips,BottomNav,Footer,PrintView,LearningObjectives,Icon,chapterIcons} from './components';
 import '@fontsource/fredoka/latin-500.css';
 import '@fontsource/fredoka/latin-600.css';
 import '@fontsource/nunito/latin-400.css';
@@ -27,13 +27,15 @@ function App(){
   const items=topik.filter(x=>(chapter==='Semua'||x.chapter===chapter)&&[x.title,x.chapter,...x.paragraphs,x.example,x.reflect].join(' ').toLocaleLowerCase('id').includes(search.trim().toLocaleLowerCase('id')));
   const selectedBab=materi.find(bab=>bab.chapter===chapter);
   return <MotionConfig reducedMotion="user"><div className={styles.app}>
-    <a className="skip-link" href="#kisi">Langsung ke materi belajar</a>
+    <a className="skip-link" href="#kisi">Langsung ke kisi-kisi dan tujuan pembelajaran</a>
     <div className="screen"><Hero/><main>
       <div className="learning-intro clay"><Icon as={BookOpen} size={32}/><div><h2>Belajar untuk memahami</h2><p>Jelajahi konsep secara utuh, pelajari contoh baru, dan jelaskan alasan di balik setiap langkah. Gunakan juga buku pelajaran dan arahan guru untuk memperluas pemahamanmu.</p></div></div>
       <ProgressRing done={done} onReset={()=>setModal('reset')}/>
       {storageError&&<p role="status" className="storage-message">Progres tersimpan selama halaman ini terbuka. Penyimpanan perangkat tidak tersedia.</p>}
-      <section id="kisi" className="study-section"><div className="section-heading"><div><span className="eyebrow">JELAJAHI MATERI MATEMATIKA</span><h2>Kenali konsep. Temukan hubungannya.</h2><p>Baca pembahasan, coba berbagai cara, lalu terapkan dalam kehidupan sehari-hari.</p></div></div>
+      <section id="kisi" className="study-section"><div className="section-heading"><div><span className="eyebrow">ARAH BELAJARMU</span><h2>Kisi-Kisi &amp; Tujuan Pembelajaran</h2><p>Kenali tujuan yang perlu dipahami, lalu buka pembahasan materi yang berkaitan. Pelajari konsep secara utuh dan coba dalam berbagai situasi.</p></div></div>
         <ChapterTabs chapter={chapter} setChapter={setChapter}/>
+        <LearningObjectives chapter={chapter} onOpen={setModal}/>
+        <div id="materi" className="section-heading material-section-heading"><div><span className="eyebrow">PEMBAHASAN MATERI</span><h2>Kenali konsep. Temukan hubungannya.</h2><p>Baca penjelasan, pahami contoh, dan gunakan dalam situasi baru.</p></div></div>
         <div className="study-layout"><aside className="sidebar clay"><div className="section-label"><Icon as={Lightbulb}/><h3>Teman belajarmu</h3></div><p className="study-advice">Bukan sekadar selesai membaca. Coba jelaskan kembali, gambarkan konsepnya, dan gunakan dalam cerita yang berbeda.</p><nav className="chapter-links" aria-label="Jelajahi bab">{chapters.map((c,i)=><button key={c} aria-pressed={chapter===c} onClick={()=>setChapter(c)}><Icon as={chapterIcons[i]}/>{c}</button>)}</nav><a className="quiet full" href="#tips">Lihat cara belajar</a></aside>
           <div className="results"><div className="search-row"><label className="search"><Icon as={MagnifyingGlass} weight="bold"/><span className="sr-only">Cari konsep atau materi</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari konsep atau materi..." type="search"/></label><div className="view-toggle" aria-label="Tampilan materi"><button aria-label="Tampilan kartu" aria-pressed={view==='cards'} onClick={()=>setView('cards')}><Icon as={SquaresFour} weight="bold"/></button><button aria-label="Tampilan tabel" aria-pressed={view==='table'} onClick={()=>setView('table')}><Icon as={ListBullets} weight="bold"/></button></div></div>
             <div className="result-count" aria-live="polite"><span>{search.trim()?'Hasil pencarian materi':chapter==='Semua'?'Konsep dasar, strategi, dan penerapan':chapter}</span>{(chapter!=='Semua'||search)&&<button className="text-button" onClick={clear}>Tampilkan semua materi</button>}</div>

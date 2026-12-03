@@ -1,6 +1,6 @@
-# Panduan Belajar Matematika Kelas 5 Akhwat
+# Kisi-Kisi dan Panduan Belajar Matematika Kelas 5 Akhwat
 
-Materi pendamping kisi-kisi SDIT ASY SYAFI'I, tahun pelajaran 2026/2027. Situs berfokus pada pemahaman konsep dan penerapan dalam berbagai situasi. Jumlah, jenis, nomor, dan skor ujian tidak ditampilkan. Materi tidak dipetakan ke nomor ujian.
+Materi pendamping kisi-kisi SDIT ASY SYAFI'I, tahun pelajaran 2026/2027. Kisi-kisi tetap ditampilkan sebagai daftar tujuan pembelajaran asli per bab, lengkap dengan kode TP dan tombol pembahasan terkait. Situs juga menyediakan penjelasan konsep dan penerapan dalam berbagai situasi. Jumlah, jenis, nomor, dan skor ujian tidak ditampilkan. Materi tidak dipetakan ke nomor ujian.
 
 ## Menjalankan
 
@@ -17,6 +17,10 @@ Untuk produksi:
 npm run build
 npm run preview
 ```
+
+## Kisi-kisi dan tujuan pembelajaran
+
+`src/data/tujuan.js` memuat tujuan pembelajaran sesuai teks sumber, dikelompokkan per bab. Tujuan dengan kode TP yang sama ditampilkan satu kali. `lessonIds` menghubungkan setiap tujuan dengan pembahasan pada daftar materi. Panel materi menampilkan kembali tujuan yang terkait. Kode TP adalah kode kurikulum, bukan nomor ujian.
 
 ## Mengubah materi
 
@@ -48,7 +52,7 @@ Progres versi lama berbasis indikator ujian tidak digunakan untuk menandai mater
 
 ## Cetak
 
-Tombol Cetak Materi mencetak seluruh pembahasan dari semua bab, termasuk contoh dan refleksi, meskipun filter atau pencarian aktif. Pilih A4 dan nonaktifkan header/footer browser bila perlu. Versi cetak tidak memuat jumlah, jenis, nomor, indikator, atau skor ujian. Pagination cetak perlu diperiksa pada browser dan printer pengguna.
+Tombol Cetak Panduan mencetak kisi-kisi beserta tujuan pembelajaran dan seluruh pembahasan dari semua bab, termasuk contoh dan refleksi, meskipun filter atau pencarian aktif. Pilih A4 dan nonaktifkan header/footer browser bila perlu. Versi cetak tidak memuat jumlah, jenis, nomor, indikator, atau skor ujian. Pagination cetak perlu diperiksa pada browser dan printer pengguna.
 
 ## Deploy
 

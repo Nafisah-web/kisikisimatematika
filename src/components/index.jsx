@@ -10,3 +10,4 @@ export {Tips} from './Tips';
 export {BottomNav} from './BottomNav';
 export {Footer} from './Footer';
 export {PrintView} from './PrintView';
+export {LearningObjectives} from './LearningObjectives';
