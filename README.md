@@ -1,6 +1,6 @@
-# Kisi-Kisi Matematika Kelas 5 Akhwat
+# Panduan Belajar Matematika Kelas 5 Akhwat
 
-Web interaktif berbahasa Indonesia untuk SDIT ASY SYAFI'I, tahun pelajaran 2026/2027. React dan Vite, CSS murni dengan CSS Modules, ikon Phosphor, animasi Framer Motion. Font Fredoka dan Nunito dibundel lokal.
+Materi pendamping kisi-kisi SDIT ASY SYAFI'I, tahun pelajaran 2026/2027. Situs berfokus pada pemahaman konsep dan penerapan dalam berbagai situasi. Jumlah, jenis, nomor, dan skor ujian tidak ditampilkan. Materi tidak dipetakan ke nomor ujian.
 
 ## Menjalankan
 
@@ -11,41 +11,53 @@ npm install
 npm run dev
 ```
 
-Buka alamat yang ditampilkan Vite. Untuk hasil produksi:
+Untuk produksi:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-## Mengubah data
+## Mengubah materi
 
-Ubah `src/data/kisi.js`. Setiap baris memiliki `chapter`, `code`, `tp`, `indikator`, `level`, `bentuk`, dan `nomor`. Nomor harus unik dari 1 sampai 25. Data awal disalin persis dari permintaan tertulis. Identitas kelas mengikuti 5 Akhwat; PDF sumber memakai 5B. Saat mengubah komposisi, sesuaikan ringkasan dan komponen cetak. Tips latihan ada di `src/components/Tips.jsx`.
+Ubah `src/data/materi.js`. Setiap bab memuat `chapter`, `intro`, `sections`, `caution`, dan `explore`. Setiap bagian memiliki `title`, `paragraphs`, `example`, dan `reflect`. Isi mencakup konsep, contoh baru beserta penjelasan, refleksi, kesalahan umum, dan kegiatan penerapan. Perluas contoh dan konteks agar siswa memahami konsep, bukan menghafal pola latihan.
 
-Tidak ada kunci jawaban, pembahasan soal ujian, atau pedoman penskoran. Skor maksimal 45 hanya ditampilkan sebagai ringkasan sesuai permintaan.
+`src/data/kisi.js` membentuk daftar topik dan ID progres dari materi. Jaga urutan bagian saat memperbarui materi agar ID progres stabil. Bila struktur bab diubah besar-besaran, gunakan versi kunci penyimpanan baru pada `src/main.jsx`. Kiat belajar ada di `src/components/Tips.jsx`.
 
-## Mengganti logo
+## Isi materi
 
-Letakkan logo sekolah pada `public/logo-sdit.png`. Selama file belum tersedia, aplikasi otomatis menampilkan placeholder ikon Phosphor. Pertahankan ruang kosong dan proporsi logo.
+Bilangan Cacah: representasi bilangan, nilai tempat, perbandingan, pembulatan dan taksiran, operasi, sifat distributif, sisa pembagian, dan pemecahan masalah.
+
+Mata Uang Rupiah: nilai dan penulisan, kesetaraan, transaksi, harga satuan, berbagi biaya, untung/rugi/impas, anggaran, tabungan, dan sedekah.
+
+Kelipatan dan Faktor: pola, pasangan faktor, prima/komposit, keterbagian, faktorisasi, KPK, FPB, serta alasan memilih strategi sesuai situasi.
+
+Pecahan: makna dan model, bentuk biasa/campuran, pecahan senilai, penyederhanaan, perbandingan, operasi, satuan, dan pemeriksaan hasil.
+
+Contoh dalam pembahasan adalah contoh pengajaran baru, bukan jawaban ujian. Lengkapi belajar dengan buku pelajaran, catatan kelas, dan arahan guru.
+
+## Logo
+
+Letakkan logo pada `public/logo-sdit.png`. Jika file belum ada, aplikasi memakai placeholder Phosphor. Pertahankan proporsi dan ruang kosong logo.
 
 ## Progres
 
-Progres disimpan di localStorage perangkat, tanpa akun dan tanpa backend. Penyimpanan dibungkus try/catch; bila tidak tersedia, aplikasi memberi pemberitahuan dan progres berlaku selama halaman terbuka. Reset meminta konfirmasi. Data progres tidak disinkronkan antargawai.
+Progres membaca materi disimpan pada localStorage perangkat dengan kunci `sdit-materi-matematika-2026-v2`, dibungkus try/catch. Progres merupakan catatan belajar mandiri, bukan ukuran penguasaan materi. Reset meminta konfirmasi. Tidak ada backend atau sinkronisasi antargawai.
+
+Progres versi lama berbasis indikator ujian tidak digunakan untuk menandai materi baru yang lebih luas. Data lama tidak dihapus; versi materi memiliki ruang penyimpanan terpisah.
 
 ## Cetak
 
-Tombol Cetak Kisi-Kisi menggunakan dialog cetak browser. Pilih A4, skala 100%, dan nonaktifkan header/footer browser bila diperlukan. Semua 25 indikator dicetak meskipun pencarian atau filter aktif. Tabel memiliki header berulang; dekorasi dan kontrol disembunyikan.
+Tombol Cetak Materi mencetak seluruh pembahasan dari semua bab, termasuk contoh dan refleksi, meskipun filter atau pencarian aktif. Pilih A4 dan nonaktifkan header/footer browser bila perlu. Versi cetak tidak memuat jumlah, jenis, nomor, indikator, atau skor ujian. Pagination cetak perlu diperiksa pada browser dan printer pengguna.
 
 ## Deploy
 
-Vercel: impor folder proyek atau repositorinya, pilih preset Vite, perintah build `npm run build`, direktori hasil `dist`.
+Vercel: impor repositori, pilih preset Vite, build `npm run build`, output `dist`.
 
-Netlify: impor repositori, perintah build `npm run build`, publish directory `dist`. Alternatifnya, unggah folder `dist` setelah build. Tidak memerlukan variabel lingkungan atau backend.
+Netlify: impor repositori, build `npm run build`, publish directory `dist`. Tidak memerlukan variabel lingkungan.
 
-## Sistem desain
+## Desain dan aksesibilitas
 
-Mint #A8E6CF, mint lembut #EFFAF5, plum #3D1A4F, magenta #B5156B, magenta lembut #F8D7EA, charcoal #35343D, putih #FFFFFF. Token pada `src/styles/tokens.css`; spasi 8/16/24/32/48px, radius 20–32px, shadow luar plum dan dua inset. Gerak 150–400ms memakai transform/opacity, menghormati reduced motion. Kartu satu kolom pada ponsel, dua kolom pada tablet, sidebar filter pada desktop. Panel memakai elemen dialog native untuk fokus modal dan Escape.
+React/Vite, CSS murni dan CSS Modules, ikon Phosphor, Framer Motion, serta font Fredoka/Nunito lokal. Token warna, spasi, radius, dan motion ada di `src/styles/tokens.css`. Teks isi minimal 16px; kontrol utama minimal 48px. Ponsel memakai navigasi bawah dan panel materi, desktop mendukung kartu/tabel. Dialog native menyediakan fokus modal dan Escape; judul dan tombol tutup tetap terlihat saat panel digulir. Reduced motion dihormati.
 
-## Pemeriksaan
-
-Lihat `LAPORAN-UJI.md`. Tangkapan layar tersedia dalam paket hasil pada chat. Pemeriksaan browser dilakukan pada 360, 390, 768, 1024, dan 1440px. Pengujian ponsel fisik dan hasil cetak kertas tetap perlu dilakukan pada perangkat pengguna.
+Laporan revisi terdapat di `LAPORAN-UJI.md`. Tangkapan layar disediakan melalui chat.

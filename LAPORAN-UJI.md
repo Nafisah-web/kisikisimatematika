@@ -1,43 +1,31 @@
-# Laporan pemeriksaan
+# Pemeriksaan revisi panduan belajar
 
-Tanggal: 3 Desember 2026.
+Revisi mengubah kisi-kisi yang dipetakan ke ujian menjadi pembahasan materi konseptual. Jumlah, jenis, nomor, skor, dan indikator ujian dihapus dari tampilan siswi serta bahan cetak. Komponen statistik, filter jenis soal, dan peta nomor dihapus.
 
-## Data
+## Cakupan pembahasan
 
-25 nomor berurutan dan unik, 1–25. Komposisi 15 Pilihan Ganda, 5 Isian Singkat, 5 Uraian; 5 Pemahaman dan 20 Aplikasi. Setiap kode TP, tujuan, indikator, level, bentuk, dan nomor dibandingkan secara programatis dengan teks permintaan dan cocok persis. Tidak ditemukan emoji pada sumber, README, maupun teks halaman. Tidak ada data jawaban ujian atau penskoran dalam aplikasi.
+Bilangan Cacah, Mata Uang Rupiah, Kelipatan dan Faktor, serta Pecahan memuat penjelasan konsep, contoh pengajaran baru, refleksi, kesalahan umum, dan kegiatan penerapan. Pembahasan mencakup perluasan seperti taksiran, makna operasi, harga satuan, anggaran, keterbagian, model pecahan, satuan, dan pemeriksaan kewajaran hasil. Materi tidak dipetakan ke nomor atau bentuk ujian.
 
-PDF sumber memakai kelas 5B dan pengelompokan indikator. Sesuai arahan pengguna, identitas web memakai 5 Akhwat dan data 25 baris dari teks permintaan.
+Contoh perhitungan baru diperiksa dengan aritmetika eksak, termasuk operasi pecahan dengan Fraction. Konsep dan langkah contoh diperiksa saat penyusunan. Tidak ada kunci jawaban ujian.
 
-## Instalasi dan build
+## Build dan antarmuka
 
-`npm install`, `npm run dev`, dan `npm run build` berhasil dijalankan menggunakan Node runtime yang tersedia. npm tidak tersedia pada PATH awal, sehingga npm dipasang sebagai alat lokal di folder kerja. Instalasi awal pnpm diganti instalasi npm bersih; proyek disertai package-lock.json. Build akhir memakai Vite dan menghasilkan folder dist. Server pengembangan aktif pada port 5173 selama pengujian.
+`npm run build` berhasil setelah revisi akhir. Dependensi tidak berubah, sehingga instalasi ulang tidak diperlukan. `npm run dev` berjalan untuk pemeriksaan browser.
 
-## Responsif
-
-Browser diperiksa pada lebar 360, 390, 768, 1024, dan 1440px, tinggi 900px. Lebar dokumen tidak melebihi viewport pada kelima ukuran. Ponsel memakai satu kolom, navigasi bawah, filter dan detail bottom sheet. Tablet memakai dua kolom dan navigasi atas. Desktop memakai sidebar filter serta pilihan kartu/tabel. Tangkapan layar disimpan di folder screenshots.
+Browser diuji pada lebar 360, 390, 768, 1024, dan 1440px, tinggi 900px. Tidak ada gulir horizontal. Tangkapan layar revisi disimpan melalui paket keluaran chat. Panel ponsel memakai lebar penuh; judul dan tombol tutup diposisikan sticky agar tetap tersedia saat membaca materi panjang. Struktur tetap memakai palet, tipografi, target sentuh, safe area, dan reduced motion dari desain sebelumnya.
 
 ## Interaksi
 
-Filter Pecahan menghasilkan 6 indikator. Filter Pemahaman menghasilkan 5 indikator. Pencarian tanpa hasil menampilkan pesan dan tombol hapus filter; tombol tersebut memulihkan 25 indikator. Detail nomor 18 menampilkan tujuan, indikator, level, dan bentuk yang sesuai. Progres satu tanda menjadi 4%, tetap 4% setelah muat ulang, dan kembali 0% setelah reset terkonfirmasi. Escape menutup dialog. Peta nomor 25 menggulir dan menyorot kartu yang sesuai. Tabel desktop memuat 25 baris. Tidak ada galat JavaScript pada konsol sesi pemeriksaan akhir.
+Tab Pecahan menampilkan materi dan pengantar bab. Pencarian anggaran pada seluruh bab menemukan materi pengelolaan uang. Pencarian yang tidak sesuai dengan bab aktif menampilkan keadaan kosong dan tombol pemulihan. Kartu membuka penjelasan konsep, contoh, refleksi, dan pengayaan bab. Escape menutup panel.
 
-## Audit UI/UX
+Penandaan satu materi mengubah progres menjadi 4% dan tetap tersimpan setelah muat ulang. Reset meminta konfirmasi dan mengembalikan progres ke 0%. Progres kini memakai ID materi dan ruang penyimpanan baru. Progres lama berbasis indikator ujian tidak diperlakukan sebagai bukti bahwa materi baru yang lebih luas sudah dipelajari; data penyimpanan lama tidak dihapus.
 
-Skill ui-ux-pro-max dipakai untuk pemilihan pola Claymorphism dan audit akhir aksesibilitas, navigasi, sentuhan, dan susunan layar. Palet serta tipografi eksplisit dari pengguna dipertahankan. Teks isi minimal 16px; metadata lebih kecil. Tombol ikon diberi nama aksesibel, fokus terlihat, tab mendukung panah/Home/End, dialog native mengunci fokus dan memiliki tombol tutup serta Escape. Reduced motion mematikan animasi CSS; Framer Motion mengikuti preferensi pengguna.
+Tampilan tabel desktop hanya memuat Bab, Materi dan konsep, serta Progres. Tidak ada galat JavaScript pada konsol pemeriksaan.
 
-Galat impor React pada komponen ditemukan saat pratinjau awal dan diperbaiki sebelum pengujian akhir. Kode dipisah menjadi komponen sesuai struktur yang diminta.
+## Isi tampilan dan cetak
 
-## Audit mobile
+Pemeriksaan DOM, termasuk konten cetak tersembunyi, tidak menemukan label total soal, pilihan ganda, isian singkat, uraian, nomor soal, skor maksimal, atau indikator soal. Versi cetak memuat seluruh pembahasan dari semua bab, contoh, refleksi, serta kegiatan penerapan, terlepas dari filter. Konten contoh dan teks sumber tidak memuat emoji.
 
-Skill mobile-native dipakai untuk review. Input pencarian 16px menjaga akses zoom tanpa memicu pembesaran input pada iOS. Kontrol utama minimal 48px. Hover dibatasi ke mouse, tombol memakai touch-action manipulation, teks tombol tidak terseleksi saat ditekan, dan area teks tetap dapat diseleksi. Bottom navigation menyediakan ruang safe area; halaman dan panel memakai unit dvh. Handle panel mendukung geser turun, dengan tombol tutup sebagai alternatif. Pengguliran panel dibatasi dengan overscroll-behavior contain.
+## Batas pemeriksaan
 
-Temuan filter radio ganda: sidebar desktop tersembunyi dan panel ponsel awalnya berbagi nama grup, sehingga state hasil berubah tetapi tanda radio pada panel tidak terlihat. Diperbaiki dengan useId per instance dan diuji ulang menggunakan kontrol radio browser; pilihan dan hasil kini selaras.
-
-## Cetak dan batas pemeriksaan
-
-Bagian cetak memiliki 25 baris terpisah dari hasil filter, ukuran A4, header tabel berulang, serta dekorasi/kontrol tersembunyi. Jumlah baris diverifikasi melalui DOM dan aturan cetak diperiksa dari sumber. Tampilan dialog cetak, pagination PDF, dan hasil cetak kertas belum diverifikasi secara visual.
-
-Pengujian ponsel fisik, VoiceOver/TalkBack, pembesaran teks sistem, gesture pada perangkat nyata, dan reduced motion pada browser belum dijalankan. Dukungan diperiksa dari implementasi. Uji pada iPhone/Android diperlukan untuk memastikan keyboard, safe area, swipe, dan respons sentuh di perangkat nyata. Pengujian viewport desktop bukan pengganti pengujian perangkat fisik.
-
-## Publikasi
-
-Situs berhasil diterbitkan secara privat melalui Sites: https://kisi-matematika-5-akhwat-2026.optimisticden4.chatgpt.site
+Pengujian ponsel fisik, VoiceOver/TalkBack, reduced motion pada perangkat nyata, dialog cetak, pagination PDF, dan hasil cetak kertas belum dilakukan. Dukungan terkait diperiksa dari kode. Progres membaca merupakan catatan mandiri, bukan pengukuran penguasaan materi.

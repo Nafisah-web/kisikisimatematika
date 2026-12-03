@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState,useId} from 'react';
 import {motion,animate,useReducedMotion} from 'framer-motion';
 import {BookOpen,GraduationCap,Printer,Check,Checks,MagnifyingGlass,SlidersHorizontal,X,House,ChartDonut,Lightbulb,ArrowCounterClockwise,SquaresFour,ListBullets,Cube,Coins,Hash,ChartPie,Sparkle} from '@phosphor-icons/react';
-import {kisi,chapters} from '../data/kisi';
+import {chapters} from '../data/kisi';
 import {Icon,chapterIcons} from './shared';
 export function ChapterTabs({chapter,setChapter}){return <div className="tabs" role="tablist" aria-label="Bab pelajaran" onKeyDown={e=>{const tabs=[...e.currentTarget.querySelectorAll('[role="tab"]')];const i=tabs.indexOf(document.activeElement);let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(e.key==='Home')j=0;if(e.key==='End')j=tabs.length-1;if(j!==undefined){e.preventDefault();tabs[j].focus();tabs[j].click()}}}>{['Semua',...chapters].map((c,i)=><button role="tab" tabIndex={chapter===c?0:-1} aria-selected={chapter===c} aria-controls="daftar-kisi" id={'tab-'+i} key={c} onClick={()=>setChapter(c)}>{chapter===c&&<motion.span className="tab-active" layoutId="chapter" transition={{type:'spring',duration:.3}}/>}<span>{i>0&&<Icon as={chapterIcons[i-1]} size={20}/>} {c}</span></button>)}</div>}

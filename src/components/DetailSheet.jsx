@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState,useId} from 'react';
 import {motion,animate,useReducedMotion} from 'framer-motion';
 import {BookOpen,GraduationCap,Printer,Check,Checks,MagnifyingGlass,SlidersHorizontal,X,House,ChartDonut,Lightbulb,ArrowCounterClockwise,SquaresFour,ListBullets,Cube,Coins,Hash,ChartPie,Sparkle} from '@phosphor-icons/react';
-import {kisi,chapters} from '../data/kisi';
+import {chapters} from '../data/kisi';
 import {Icon,chapterIcons} from './shared';
 export function DetailSheet({title,onClose,children,side=false}){const ref=useRef(null),start=useRef(0);useEffect(()=>{const old=document.activeElement;ref.current.showModal();document.body.style.overflow='hidden';return()=>{document.body.style.overflow='';old?.focus()}},[]);return <dialog ref={ref} className={'sheet '+(side?'detail-sheet':'')} aria-labelledby="sheet-title" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}><div className="sheet-inner"><div className="sheet-handle" onTouchStart={e=>start.current=e.touches[0].clientY} onTouchEnd={e=>{if(e.changedTouches[0].clientY-start.current>60)onClose()}} aria-hidden="true"><span/></div><div className="sheet-heading"><h2 id="sheet-title">{title}</h2><button className="icon-button" aria-label="Tutup panel" onClick={onClose}><Icon as={X} weight="bold"/></button></div>{children}</div></dialog>}

@@ -1,0 +1,2 @@
+import React from 'react';
+export function MaterialContent({item}){return <div className="material-content"><h3>Memahami konsep</h3>{item.paragraphs.map(p=><p key={p}>{p}</p>)}<div className="worked-example"><h3>Contoh untuk memahami</h3><p>{item.example}</p></div><div className="reflection"><h3>Coba jelaskan dengan caramu</h3><p>{item.reflect}</p></div><details className="chapter-extension"><summary>Perluas pemahaman bab ini</summary><h3>Hal yang perlu diperhatikan</h3><p>{item.caution}</p><h3>Kegiatan penerapan</h3><p>{item.explore}</p></details></div>}
