@@ -20,7 +20,7 @@ npm run preview
 
 ## Kisi-kisi dan tujuan pembelajaran
 
-`src/data/tujuan.js` memuat tujuan pembelajaran sesuai teks sumber, dikelompokkan per bab. Tujuan dengan kode TP yang sama ditampilkan satu kali. `lessonIds` menghubungkan setiap tujuan dengan pembahasan pada daftar materi. Panel materi menampilkan kembali tujuan yang terkait. Kode TP adalah kode kurikulum, bukan nomor ujian.
+`src/data/tujuan.js` memuat tujuan pembelajaran sesuai teks sumber, dikelompokkan per bab. Tujuan dengan kode TP yang sama ditampilkan satu kali. `lessonIds` menghubungkan setiap tujuan dengan pembahasan pada daftar materi. Kolom `easy` memberi penjelasan sederhana dengan awalan “Artinya, kamu belajar…”, sedangkan teks tujuan asli pada `tp` tetap dipertahankan. Panel materi menampilkan kembali tujuan yang terkait. Kode TP adalah kode kurikulum, bukan nomor ujian.
 
 ## Mengubah materi
 
@@ -65,3 +65,9 @@ Netlify: impor repositori, build `npm run build`, publish directory `dist`. Tida
 React/Vite, CSS murni dan CSS Modules, ikon Phosphor, Framer Motion, serta font Fredoka/Nunito lokal. Token warna, spasi, radius, dan motion ada di `src/styles/tokens.css`. Teks isi minimal 16px; kontrol utama minimal 48px. Ponsel memakai navigasi bawah dan panel materi, desktop mendukung kartu/tabel. Dialog native menyediakan fokus modal dan Escape; judul dan tombol tutup tetap terlihat saat panel digulir. Reduced motion dihormati.
 
 Laporan revisi terdapat di `LAPORAN-UJI.md`. Tangkapan layar disediakan melalui chat.
+
+## Bahasa dan perataan teks
+
+Pembahasan ditulis dengan kalimat yang lebih pendek, istilah matematika dijelaskan saat diperkenalkan, dan contoh memakai benda atau kegiatan yang dekat dengan anak. Penilaian bahasa dilakukan melalui penyuntingan; belum ada uji pemahaman langsung dengan siswa.
+
+Paragraf tujuan, penjelasan, contoh, dan kegiatan memakai rata kiri-kanan dengan baris terakhir rata kiri. Judul bagian, nama bab, label, tombol, dan tanda tangan dipusatkan sesuai konteks. Judul panel dan subjudul penjelasan tetap rata kiri agar mudah dipindai. Aturan berlaku pada layar dan cetak.
