@@ -1,0 +1,6 @@
+import React,{useEffect,useRef,useState,useId} from 'react';
+import {motion,animate,useReducedMotion} from 'framer-motion';
+import {BookOpen,GraduationCap,Printer,Check,Checks,MagnifyingGlass,SlidersHorizontal,X,House,ChartDonut,Lightbulb,ArrowCounterClockwise,SquaresFour,ListBullets,Cube,Coins,Hash,ChartPie,Sparkle} from '@phosphor-icons/react';
+import {kisi,chapters} from '../data/kisi';
+import {Icon,chapterIcons} from './shared';
+export function ProgressRing({done,onReset}){const pct=done.length*4;return <section id="progres" className={'progress clay '+(pct===100?'celebrate':'')}><div className="ring" role="progressbar" aria-label="Progres belajar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="42" strokeDasharray={`${pct*2.639} 264`}/></svg><strong>{pct}%</strong></div><div className="progress-copy"><h2>{pct===100?'Semua sudah dipelajari!':'Setiap langkah itu berarti'}</h2><p><strong>{done.length} dari 25</strong> indikator sudah kamu pelajari. {pct===100?'Hebat, terus latih pemahamanmu.':'Yuk, lanjutkan perjalanan belajarmu!'}</p></div><button className="quiet" onClick={onReset}><Icon as={ArrowCounterClockwise} weight="bold"/> Reset progres</button></section>}

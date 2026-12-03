@@ -1,0 +1,6 @@
+import React,{useEffect,useRef,useState,useId} from 'react';
+import {motion,animate,useReducedMotion} from 'framer-motion';
+import {BookOpen,GraduationCap,Printer,Check,Checks,MagnifyingGlass,SlidersHorizontal,X,House,ChartDonut,Lightbulb,ArrowCounterClockwise,SquaresFour,ListBullets,Cube,Coins,Hash,ChartPie,Sparkle} from '@phosphor-icons/react';
+import {kisi,chapters} from '../data/kisi';
+import {Icon,chapterIcons} from './shared';
+export function KisiTable({items,done,toggle,open,highlight}){return <div className="table-wrap"><table><thead><tr><th>No.</th><th>Tujuan & indikator pembelajaran</th><th>Level / bentuk</th><th>Progres</th></tr></thead><tbody>{items.map(item=><tr key={item.nomor} id={'soal-'+item.nomor} className={highlight===item.nomor?'highlight':''}><td>{item.nomor}</td><td><button className="table-detail" onClick={()=>open(item)}><span className="code">TP {item.code}</span><strong>{item.tp}</strong><p>{item.indikator}</p></button></td><td>{item.level}<br/>{item.bentuk}</td><td><button className="quiet" aria-label={'Tandai soal '+item.nomor} aria-pressed={done.includes(item.nomor)} onClick={()=>toggle(item.nomor)}><Icon as={done.includes(item.nomor)?Checks:Check}/>{done.includes(item.nomor)?'Selesai':'Tandai'}</button></td></tr>)}</tbody></table></div>}
